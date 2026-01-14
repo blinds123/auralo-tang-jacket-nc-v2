@@ -2,7 +2,7 @@
 # build.sh v4.0 - Complete template builder with ALL variables
 # Handles ALL 178+ placeholders from product.config
 
-set -e
+set -ex
 
 echo ""
 echo "╔════════════════════════════════════════════════════════════╗"
@@ -89,11 +89,11 @@ fi
 if command -v cwebp &> /dev/null; then
     find images -name "*.png" -type f 2>/dev/null | while read file; do
         output="${file%.png}.webp"
-        [ ! -f "$output" ] && cwebp -q 80 "$file" -o "$output" 2>/dev/null
+        [ ! -f "$output" ] && cwebp -q 80 "$file" -o "$output" 2>/dev/null || true
     done
     find images -name "*.jpg" -type f 2>/dev/null | while read file; do
         output="${file%.jpg}.webp"
-        [ ! -f "$output" ] && cwebp -q 80 "$file" -o "$output" 2>/dev/null
+        [ ! -f "$output" ] && cwebp -q 80 "$file" -o "$output" 2>/dev/null || true
     done
     echo "   ✅ Images optimized"
 fi
